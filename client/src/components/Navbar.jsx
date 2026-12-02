@@ -33,7 +33,7 @@ export default function Navbar({ selectedCategory, setSelectedCategory }) {
         <div className="flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 whitespace-nowrap">
             <span className="text-term-accent">{'>'}_</span>
-            <span className="text-[1.9rem] text-term-accent" style={{ textShadow: 'var(--accent-glow)' }}>Vikas Dhruw</span>
+            <span className="text-[1.9rem] text-term-accent" style={{ textShadow: 'var(--accent-glow)' }}>A Museum of Almosts</span>
           </Link>
           <button
             onClick={() => setMenuOpen(!menuOpen)}

@@ -31,7 +31,9 @@ export default function Home({ selectedCategory }) {
           <span className="text-term-accent">vicky@debian:~$</span> cat intro.txt
         </p>
         <br />
-        <p>I write about things I build, break, learn, and occasionally fix.</p>
+        <h1 className="text-[2rem] text-term-accent font-normal mb-3" style={{ textShadow: 'var(--accent-glow)' }}>A Museum of Almosts</h1>
+        <p>Some things became projects. Some became poems. Some became nothing.</p>
+        <p className="text-term-dim mt-3">by Vikas Dhruw</p>
       </div>
 
       <h2 className="text-2xl text-term-accent font-normal mb-6 border-b border-dashed border-term-border inline-block pb-1">
