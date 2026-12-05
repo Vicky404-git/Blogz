@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import Markdown from 'react-markdown'
+import { fetchPost } from '../lib/api'
 
 export default function Post() {
   const params = useParams()
@@ -10,20 +11,26 @@ export default function Post() {
   const [error, setError] = useState(false)
 
   useEffect(() => {
-    const API_URL = import.meta.env.VITE_API_URL || ''
-    fetch(`${API_URL}/api/posts/${slug}`)
-      .then((r) => {
-        if (!r.ok) throw new Error()
-        return r.json()
-      })
+    let active = true
+
+    setLoading(true)
+    setError(false)
+
+    fetchPost(slug)
       .then((data) => {
+        if (!active) return
         setPost(data)
         setLoading(false)
       })
       .catch(() => {
+        if (!active) return
         setError(true)
         setLoading(false)
       })
+
+    return () => {
+      active = false
+    }
   }, [slug])
 
   if (loading) {

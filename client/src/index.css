@@ -41,6 +41,11 @@
   a:hover {
     text-shadow: var(--accent-glow);
   }
+
+  :focus-visible {
+    outline: 1px solid var(--accent-color);
+    outline-offset: 3px;
+  }
 }
 
 /* =========================
@@ -83,6 +88,15 @@
 .prose {
   color: var(--text-color);
   line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
 }
 
 .prose h1,
@@ -235,5 +249,20 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

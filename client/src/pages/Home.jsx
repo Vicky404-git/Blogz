@@ -1,28 +1,18 @@
-import { useState, useEffect } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { filterPostsByCategory } from '../lib/posts'
 
-export default function Home({ selectedCategory }) {
-  const [posts, setPosts] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
-
-  useEffect(() => {
-    const API_URL = import.meta.env.VITE_API_URL || ''
-    fetch(`${API_URL}/api/posts`)
-      .then((r) => r.json())
-      .then((data) => {
-        setPosts(data)
-        setLoading(false)
-      })
-      .catch(() => {
-        setError(true)
-        setLoading(false)
-      })
-  }, [])
-
-  const visiblePosts = selectedCategory
-    ? posts.filter((post) => post.slug.startsWith(`${selectedCategory}/`))
-    : posts
+export default function Home({
+  selectedCategory,
+  posts,
+  postsLoading,
+  postsError,
+  onRetry,
+}) {
+  const visiblePosts = useMemo(
+    () => filterPostsByCategory(posts, selectedCategory),
+    [posts, selectedCategory],
+  )
 
   return (
     <>
@@ -31,7 +21,11 @@ export default function Home({ selectedCategory }) {
           <span className="text-term-accent">vicky@debian:~$</span> cat intro.txt
         </p>
         <br />
-        <h1 className="text-[2rem] text-term-accent font-normal mb-3" style={{ textShadow: 'var(--accent-glow)' }}>A Museum of Almosts</h1>
+        <h1 className="text-[2rem] text-term-accent font-normal mb-3 leading-tight" style={{ textShadow: 'var(--accent-glow)' }}>
+          Gadies and Lentelmen,
+          <span className="block">Welcome to My Museum of Almosts</span>
+        </h1>
+
         <p>Some things became projects. Some became poems. Some became nothing.</p>
         <p className="text-term-dim mt-3">by Vikas Dhruw</p>
       </div>
@@ -40,19 +34,28 @@ export default function Home({ selectedCategory }) {
         {selectedCategory ? `~/posts/${selectedCategory}` : '~/posts'}
       </h2>
 
-      {loading && (
+      {postsLoading && (
         <p className="text-term-dim">Loading posts...</p>
       )}
 
-      {error && (
-        <p className="text-term-dim">Couldn't load posts.</p>
+      {postsError && (
+        <div className="text-term-dim">
+          <p>Couldn't load posts.</p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-3 border border-term-border bg-term-card px-3 py-2 text-term-accent transition-all hover:border-term-accent hover:shadow-term-glow"
+          >
+            $ retry
+          </button>
+        </div>
       )}
 
-      {!loading && !error && visiblePosts.length === 0 && (
+      {!postsLoading && !postsError && visiblePosts.length === 0 && (
         <p className="text-term-dim">No posts yet.</p>
       )}
 
-      {!loading && !error && visiblePosts.length > 0 && (
+      {!postsLoading && !postsError && visiblePosts.length > 0 && (
         <div className="space-y-0">
           {visiblePosts.map((post) => (
             <Link
