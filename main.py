@@ -1,4 +1,6 @@
+import datetime
 import os
+import subprocess
 import yaml
 
 from fastapi import FastAPI, HTTPException
@@ -11,8 +13,6 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
-# Allow the React frontend to connect during development
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -25,7 +25,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
 CONTENT_DIR = os.path.realpath("./content")
 
 
@@ -37,16 +36,48 @@ def safe_resolve(relative_path: str) -> str:
     return resolved
 
 
+def get_fallback_date(path: str) -> str:
+    """Return the Git commit date (YYYY-MM-DD), falling back to file mtime."""
+    try:
+        # Remove '--diff-filter=A' if you want last-modified instead of first-uploaded
+        result = subprocess.run(
+            ["git", "log", "--diff-filter=A", "--follow", "--format=%cs", "-1", "--", path],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        git_date = result.stdout.strip()
+        if git_date:
+            return git_date
+    except Exception:
+        pass
+
+    mtime = os.path.getmtime(path)
+    return datetime.date.fromtimestamp(mtime).isoformat()
+
+
+def normalize_date(raw_date, path: str) -> str:
+    """Convert YAML date/string to YYYY-MM-DD, or fall back to Git/mtime."""
+    if isinstance(raw_date, (datetime.date, datetime.datetime)):
+        return raw_date.strftime("%Y-%m-%d")
+
+    if isinstance(raw_date, str):
+        cleaned = raw_date.strip()
+        if cleaned and cleaned.lower() != "unknown":
+            try:
+                return datetime.date.fromisoformat(cleaned[:10]).isoformat()
+            except ValueError:
+                pass
+
+    return get_fallback_date(path)
+
+
 def parse_post(filename: str, include_content: bool = False):
     """Read a Markdown post and return its frontmatter + optional content."""
-
     path = safe_resolve(filename)
 
     if not os.path.exists(path):
-        raise HTTPException(
-            status_code=404,
-            detail="Post not found",
-        )
+        raise HTTPException(status_code=404, detail="Post not found")
 
     with open(path, "r", encoding="utf-8") as file:
         raw_text = file.read()
@@ -66,6 +97,7 @@ def parse_post(filename: str, include_content: bool = False):
         )
 
     meta = yaml.safe_load(frontmatter) or {}
+    meta["date"] = normalize_date(meta.get("date"), path)
 
     if include_content:
         meta["content"] = content.strip()
@@ -77,11 +109,7 @@ def parse_post(filename: str, include_content: bool = False):
 
 @app.get("/api/posts")
 def get_all_posts():
-    """
-    Return metadata for all blog posts.
-    Recursively scans content/ for .md files.
-    """
-
+    """Return metadata for all blog posts sorted newest-first."""
     if not os.path.exists(CONTENT_DIR):
         return []
 
@@ -93,8 +121,6 @@ def get_all_posts():
                 relative = os.path.relpath(full_path, CONTENT_DIR)
                 md_files.append(relative)
 
-    md_files.sort()
-
     results = []
     for filename in md_files:
         try:
@@ -102,20 +128,12 @@ def get_all_posts():
         except HTTPException:
             continue
 
+    results.sort(key=lambda post: post["date"], reverse=True)
     return results
 
 
 @app.get("/api/posts/{slug:path}")
 def get_single_post(slug: str):
-    """
-    Return a complete blog post.
-    All posts are publicly available.
-    Supports slugs with / for category paths.
-    """
-
+    """Return a complete blog post."""
     filename = f"{slug}.md"
-
-    return parse_post(
-        filename,
-        include_content=True,
-    )
+    return parse_post(filename, include_content=True)

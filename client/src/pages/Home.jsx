@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { filterPostsByCategory } from '../lib/posts'
 
@@ -9,10 +9,34 @@ export default function Home({
   postsError,
   onRetry,
 }) {
-  const visiblePosts = useMemo(
-    () => filterPostsByCategory(posts, selectedCategory),
-    [posts, selectedCategory],
-  )
+  const [query, setQuery] = useState('')
+  const searchInputRef = useRef(null)
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === '/' && document.activeElement !== searchInputRef.current) {
+        e.preventDefault()
+        searchInputRef.current?.focus()
+      } else if (e.key === 'Escape' && document.activeElement === searchInputRef.current) {
+        setQuery('')
+        searchInputRef.current?.blur()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  const visiblePosts = useMemo(() => {
+    const byCategory = filterPostsByCategory(posts, selectedCategory)
+    const q = query.trim().toLowerCase()
+    if (!q) return byCategory
+
+    return byCategory.filter((post) => {
+      const haystack = `${post.title || ''} ${post.excerpt || ''} ${post.slug || ''}`.toLowerCase()
+      return haystack.includes(q)
+    })
+  }, [posts, selectedCategory, query])
 
   return (
     <>
@@ -30,9 +54,33 @@ export default function Home({
         <p className="text-term-dim mt-3">by Vikas Dhruw</p>
       </div>
 
-      <h2 className="text-2xl text-term-accent font-normal mb-6 border-b border-dashed border-term-border inline-block pb-1">
-        {selectedCategory ? `~/posts/${selectedCategory}` : '~/posts'}
-      </h2>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <h2 className="text-2xl text-term-accent font-normal border-b border-dashed border-term-border inline-block pb-1">
+          {selectedCategory ? `~/posts/${selectedCategory}` : '~/posts'}
+        </h2>
+
+        <div className="flex items-center gap-2 border border-term-border bg-term-card px-3 py-1.5 text-sm focus-within:border-term-accent transition-colors">
+          <span className="text-term-accent select-none">$ grep -i</span>
+          <input
+            ref={searchInputRef}
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="search... (press /)"
+            className="bg-transparent text-term-text placeholder-term-dim focus:outline-none w-44 sm:w-56"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="text-term-dim hover:text-term-accent"
+              aria-label="Clear search"
+            >
+              ×
+            </button>
+          )}
+        </div>
+      </div>
 
       {postsLoading && (
         <p className="text-term-dim">Loading posts...</p>
@@ -52,7 +100,9 @@ export default function Home({
       )}
 
       {!postsLoading && !postsError && visiblePosts.length === 0 && (
-        <p className="text-term-dim">No posts yet.</p>
+        <p className="text-term-dim">
+          {query ? `grep: no matches for "${query}"` : 'No posts yet.'}
+        </p>
       )}
 
       {!postsLoading && !postsError && visiblePosts.length > 0 && (
