@@ -37,15 +37,15 @@ Well, the highway was smooth, no traffic. Then at 4:30 PM, we reached the destin
 I was the passenger princess of, let's call him Hodor.
 
 Had some pictures of the lake, the peak near the lake, skipping rocks, etc.
-![Pawana Lake evening](./end_of_sem5/Pawana_Eve.jpeg)
-![Peak near Pawana Lake](./end_of_sem5/Pawana_Eve_Peak.jpeg)
+![Pawana Lake evening](/end_of_sem5/Pawana_Eve.jpeg)
+![Peak near Pawana Lake](/end_of_sem5/Pawana_Eve_Peak.jpeg)
 
 Mine only hopped three times, even if it was a small pebble or something the size of my hand.
 
 Plus, more pictures.
 
 I did the "About You - The 1975" pose during sunset. I really like that song.
-![The 1975 About You sunset pose](./end_of_sem5/About_You.jpeg)
+![The 1975 About You sunset pose](/end_of_sem5/About_You.jpeg)
 
 While my friends were taking pictures, I went to explore that area because, yk, I wanted that picture. The fucking twigs ripped my skin. Well, the clotting worked, I'm fine now.
 
@@ -64,7 +64,7 @@ I do love tea, but can't deny Monster. So I drank both.
 **JO HOGA DEKHA JAYEGA :)**
 
 After snacks, I guided everyone to that area which I had gatekept. Skipped rocks, sat around and enjoyed the sunset.
-![Twilight view from the peak](./end_of_sem5/Pawana_Twilight_Peak.jpeg)
+![Twilight view from the peak](/end_of_sem5/Pawana_Twilight_Peak.jpeg)
 
 Then all the fun stuff. We played games, danced, took pictures and all.
 
@@ -263,7 +263,7 @@ Drank tea again.
 While going back to the hostel, we found people selling synthetic-leather jackets.
 
 I bought a cafe-racer-type jacket, dark scarlet in colour, just like Scarlet Witch :)
-![Dark scarlet cafe racer jacket](./end_of_sem5/Dark_Scarlet_Jacket.jpeg)
+![Dark scarlet cafe racer jacket](/end_of_sem5/Dark_Scarlet_Jacket.jpeg)
 
 My friend argued about the price, so it went from ₹1,150 to ₹770.
 
@@ -304,7 +304,7 @@ Total:
 - 1 blueprint.
 
 Finished everything at 11 PM.
-![DIY Pepsi Zero Batarang](./end_of_sem5/Batarang.jpeg)
+![DIY Pepsi Zero Batarang](/end_of_sem5/Batarang.jpeg)
 
 Then dinner from the tiffin, took pictures of what I made, doomscrolled a bit and slept.
 
@@ -367,7 +367,7 @@ Then my roommate and I wandered around the area.
 It was a hill, btw.
 
 We saw the city skyline. It was beautiful.
-![Pune city skyline from the hill](./end_of_sem5/Skylines.jpeg)
+![Pune city skyline from the hill](/end_of_sem5/Skylines.jpeg)
 
 The hills, the entire view, and that long line of city lights.
 
@@ -386,7 +386,7 @@ At 1 AM, they started the bonfire, and the introductions began.
 And yes, a cup of tea too :)
 
 Saw more meteors, then went back to where we had laid our bedsheets, and yea more meteors.
-![Geminids Meteor Shower night sky](./end_of_sem5/MeteorShower.jpeg)
+![Geminids Meteor Shower night sky](/end_of_sem5/MeteorShower.jpeg)
 
 At 2 AM, we went towards the bonfire again.
 
